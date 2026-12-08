@@ -839,7 +839,7 @@ function drawRep(){
   });
   el.innerHTML=h;
 }
-var SET={},setOk=false;
+var SET={},setOk=false,setWhy='no reply from the server';
 function applySettings(){
   ['lpv','lpg','hdv','ban'].forEach(function(k){
     document.documentElement.classList.toggle('hide-'+k,SET[k]===false);
@@ -851,7 +851,7 @@ $('setp').onchange=function(e){
   var c=e.target,k=c.dataset.set;if(!k||!db||!isAdmin)return;
   $('serr').textContent='';
   var next={};for(var i in SET)next[i]=SET[i];next[k]=c.checked;
-  if(!setOk){c.checked=!c.checked;$('serr').textContent='Settings are not set up yet. Run settings.sql in Supabase first.';return}
+  if(!setOk){c.checked=!c.checked;$('serr').textContent='Settings are not set up yet. Run settings.sql in Supabase first. ('+setWhy+')';return}
   db.saveSettings(next).then(function(){showToast('Setting saved.')}).catch(function(){applySettings();$('serr').textContent='Could not save. Please log in as admin and try again.'});
 };
 function resetVeh(){$('vform').reset();$('vid').value='';$('vsave').textContent='Add vehicle';$('vclr').style.display='none';$('verr').textContent=''}
@@ -971,8 +971,8 @@ function remoteDb(){
   var VTBL=RTBL.replace('vehicle_repairs','vehicles');
   function pullVeh(){return fetch(VTBL+'?select=*&order=created_at.asc',{headers:hd()}).then(function(r){return r.ok?r.json():fail(r)}).then(function(rows){VEH=rows.map(function(o){return {id:o.id,plate:o.plate,color:o.color||'#475569',coding:o.coding_day||'',active:o.active!==false}});vehOk=true}).catch(function(){})}
   function vsend(method,q,body){return fetch(VTBL+q,{method:method,headers:hd({Prefer:'return=representation'}),body:JSON.stringify(body)}).then(function(x){return x.ok?x.json():fail(x)}).then(function(a){if(!a.length)throw new Error('denied');done()})}
-  var STBL=RTBL.replace('vehicle_repairs','app_settings');
-  function pullSet(){return fetch(STBL+'?id=eq.1&select=data',{headers:hd()}).then(function(r){return r.ok?r.json():fail(r)}).then(function(a){if(!a.length)return;setOk=true;SET=a[0].data||{};try{localStorage.setItem('vb_set',JSON.stringify(SET))}catch(e){}applySettings()}).catch(function(){})}
+  var STBL=RTBL.replace('vehicle_repairs','vehicle_app_settings');
+  function pullSet(){return fetch(STBL+'?id=eq.1&select=data',{headers:hd()}).then(function(r){if(!r.ok)return r.text().then(function(t){setWhy='error '+r.status+': '+t.slice(0,160);throw new Error(setWhy)});return r.json()}).then(function(a){if(!a.length){setWhy='the vehicle_app_settings table has no row';return}setOk=true;$('serr').textContent='';SET=a[0].data||{};try{localStorage.setItem('vb_set',JSON.stringify(SET))}catch(e){}applySettings()}).catch(function(){})}
   function pull(){pullSet();pullVeh().then(pullRep).then(function(){return fetch(TBL+'?select='+(TOKEN?'*':'id,veh,by_name,d1,d2,t1,t2,dest,drv,pur,status,created_at')+'&order=created_at.desc',{headers:hd()}).then(function(r){return r.ok?r.json():fail(r)}).then(function(rows){
     var docs=rows.map(function(o){var x=fromRow(o);return {id:x.id,data:function(){return x}}});
     subs.forEach(function(f){f({docs:docs})});sync(true)}).catch(function(){sync(false)})})}
