@@ -360,7 +360,7 @@ html.hide-lpv .lbox [data-vsub],html.hide-lpg #lseas,html.hide-hdv #bar .bs,html
       <label>Requested by (full name)<input id="by" required placeholder="First name and last name"></label>
       <label>Email (we’ll notify you when it’s approved or cancelled)<input id="em" type="email" inputmode="email" autocomplete="email" required placeholder="name@example.com"></label>
       <label>Date from<input id="d1" type="date" required></label>
-      <label>Date to<input id="d2" type="date" required></label>
+      <label>Date to (leave blank if one day only)<input id="d2" type="date"></label>
       <label class="f">Vehicle schedule<select id="sch"><option value="day">Whole day</option><option value="time">With time (estimate)</option></select></label>
       <label id="lt1" style="display:none">Departure time (estimate)<input id="t1" type="time"></label>
       <label id="lt2" style="display:none">Return time (estimate)<input id="t2" type="time"></label>
@@ -748,12 +748,12 @@ function applySch(sel,l1,l2,i1,i2){
   $(i1).required=$(i2).required=t;
   if(!t){$(i1).value='';$(i2).value=''}
 }
-function updateNotice(){updateNotice0();var a=$('d1').value,b=$('d2').value,v=$('veh').value,rp=(a&&b&&b>=a)?repHit(v,a,b):[];
+function updateNotice(){updateNotice0();var a=$('d1').value,b=$('d2').value||a,v=$('veh').value,rp=(a&&b&&b>=a)?repHit(v,a,b):[];
   var cn=$('cn');
   if(rp.length){cn.textContent='🔧 '+v+' is UNDER REPAIR on these dates:\n'+rp.map(fmtR).join('\n')+'\n\nIt cannot be booked on these dates, so the request cannot be submitted. Please choose another date or vehicle.';cn.style.color='var(--no)';cn.style.borderLeftColor='var(--no)';cn.style.fontWeight='600'}
   else{cn.style.color='';cn.style.borderLeftColor='';cn.style.fontWeight=''}}
 function updateNotice0(){
-  var v=$('veh').value,a=$('d1').value,b=$('d2').value,box=$('cn');
+  var v=$('veh').value,a=$('d1').value,b=$('d2').value||a,box=$('cn');
   var c=(a&&b&&b>=a)?sameDay({veh:v,d1:a,d2:b},null):[];
   box.textContent=c.length?'⚠️ '+v+' already has a schedule on these dates:\n'+c.map(fmtB).join('\n')+'\n\n🕒 Please enter your Departure and Return time before submitting. The admin will decide whether to accept it.':'';
   requireTime(c.length>0);
@@ -938,7 +938,7 @@ $('list').onclick=function(e){
 $('fm').onsubmit=function(e){
   e.preventDefault();$('err').textContent='';
   if(!db){$('err').textContent='Database is unavailable.';return}
-  var r={veh:$('veh').value,by:$('by').value.trim(),email:$('em').value.trim(),d1:$('d1').value,d2:$('d2').value,t1:$('t1').value,t2:$('t2').value,
+  var r={veh:$('veh').value,by:$('by').value.trim(),email:$('em').value.trim(),d1:$('d1').value,d2:$('d2').value||$('d1').value,t1:$('t1').value,t2:$('t2').value,
     dest:$('dest').value.trim(),drv:$('drv').value.trim(),pur:$('pur').value.trim(),status:'pending',created:Date.now()};
   if(!r.veh){$('err').textContent='Please select a vehicle.';$('veh').focus();return}
   if(r.by.split(/\s+/).length<2){$('err').textContent='Please enter your full name (first and last name).';return}
