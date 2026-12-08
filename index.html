@@ -246,6 +246,20 @@ if(t!=='default')d.setAttribute('data-m',m);
 #formcard input,#formcard select,#formcard textarea{border-radius:12px;padding-top:12px;padding-bottom:12px;font-weight:400}
 #formcard input:focus,#formcard select:focus,#formcard textarea:focus{outline:0;border-color:var(--br);box-shadow:0 0 0 3px color-mix(in srgb,var(--br) 18%,transparent)}
 #sub{padding:14px;border-radius:14px;font-size:15.5px;letter-spacing:.03em}
+/* calendar header */
+#calcard .top{display:flex;flex-direction:column;align-items:center;gap:14px;margin:0 0 14px}
+#calcard .top .nav{display:flex;align-items:center;justify-content:center;gap:14px}
+#calcard .top .nav button{width:40px;height:40px;padding:0;border-radius:99px;font-size:11px;color:var(--br);border:1px solid color-mix(in srgb,var(--gold) 45%,var(--bd))}
+#calcard .top .nav button:hover{background:var(--br);color:var(--brt)}
+#calcard .top #mt{margin:0!important;min-width:210px;text-align:center;font-size:26px;letter-spacing:.01em}
+#calcard .leg{justify-content:center;gap:8px;width:100%;padding-top:14px;border-top:1px solid var(--bd)}
+#calcard .leg span{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:99px;border:1px solid var(--bd);font-size:12px;color:var(--tx)}
+#calcard .leg .dot{margin:0;width:9px;height:9px;border-radius:99px}
+#calcard .note:not(#rpn){justify-content:center;border:1px solid color-mix(in srgb,var(--gold) 45%,var(--bd));border-radius:16px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--gold) 10%,transparent),transparent);padding:11px 14px}
+#calcard .note:not(#rpn) .nt{color:var(--tx);font-family:Fraunces,Georgia,serif;font-size:12px;letter-spacing:.18em}
+#calcard .note:not(#rpn) .chip{padding:5px 13px;font-size:12.5px}
+#calcard .note:not(#rpn) .chip i{border-radius:99px}
+@media(max-width:560px){#calcard .top{gap:10px}#calcard .top #mt{min-width:170px;font-size:20px}#calcard .top .nav button{width:36px;height:36px}#calcard .leg{padding-top:10px;gap:6px}#calcard .leg span{padding:3px 9px;font-size:11px}#calcard .note:not(#rpn) .nt{width:100%;text-align:center}}
 @media(max-width:560px){#main .ribbon{padding:9px 12px;margin-bottom:8px}#formcard{padding-left:16px;padding-right:16px}#formcard input,#formcard select,#formcard textarea{font-size:14px;padding-top:9px;padding-bottom:9px}#formcard h2{font-size:18px;padding-bottom:8px}#formcard label{font-size:12px}#formcard .cn{font-size:12px}#gnav .btn{font-size:13.5px;padding:11px 6px}#sub{width:100%;font-size:14px;padding:12px}#main{padding-bottom:90px}#calcard .leg{gap:4px 12px;font-size:12px}#calcard .note .chip{font-size:12px}}
 /* readable text in any theme */
 #cal .ev strong span,#cal .ev strong em{color:color-mix(in srgb,var(--c) 45%,var(--tx))}
@@ -317,7 +331,7 @@ if(t!=='default')d.setAttribute('data-m',m);
   <div class="card" id="calcard">
     <div class="top">
       <div class="nav"><button id="prev">◀</button> <b id="mt" style="margin:0 8px"></b> <button id="next">▶</button></div>
-      <div class="leg"><span><i class="dot" style="background:var(--a)"></i>NCQ 6924</span><span><i class="dot" style="background:var(--b)"></i>PIU 807</span><span><i class="dot" style="background:var(--no)"></i>Under repair</span><span>Striped = Pending</span><span>Gray = Cancelled</span><span style="color:var(--ok)">Green = Available</span></div>
+      <div class="leg"><span><i class="dot" style="background:var(--a)"></i>NCQ 6924</span><span><i class="dot" style="background:var(--b)"></i>PIU 807</span><span><i class="dot" style="background:var(--no)"></i>Under repair</span><span><i class="dot" style="background:repeating-linear-gradient(45deg,var(--mut) 0 2px,transparent 2px 4px)"></i>Pending</span><span><i class="dot" style="background:var(--mut);opacity:.5"></i>Cancelled</span><span><i class="dot" style="background:var(--ok)"></i>Available</span></div>
     </div>
     <div class="note" id="rpn" style="display:none"></div>
     <div class="note"><span class="nt">Note: Coding Day</span><span class="chip"><i style="background:var(--a)"></i><b>NCQ 6924</b> – Tuesday</span><span class="chip"><i style="background:var(--b)"></i><b>PIU 807</b> – Thursday</span></div>
@@ -421,7 +435,7 @@ function drawVehicles(){
   var leg=document.querySelector('.leg');
   if(leg){Array.prototype.slice.call(leg.children,0).forEach(function(c){if(c.getAttribute('data-v')!==null||/NCQ 6924|PIU 807/.test(c.textContent))leg.removeChild(c)});
     leg.insertAdjacentHTML('afterbegin',act.map(function(v){return '<span data-v><i class="dot" style="background:'+vehColor(v.plate)+'"></i>'+esc(v.plate)+'</span>'}).join(''))}
-  var note=document.querySelector('.note');
+  var note=document.querySelector('#calcard .note:not(#rpn)');
   if(note){var cd=act.filter(function(v){return v.coding});note.style.display=cd.length?'':'none';
     note.innerHTML='<span class="nt">Note: Coding Day</span>'+cd.map(function(v){return '<span class="chip"><i style="background:'+vehColor(v.plate)+'"></i><b>'+esc(v.plate)+'</b> – '+esc(v.coding)+'</span>'}).join('')}
   $('vlist').innerHTML=VEH.map(function(v){var p=esc(v.plate);return '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--bd)"><i style="width:14px;height:14px;border-radius:4px;background:'+vehColor(v.plate)+'"></i><span style="flex:1 1 150px"><b>'+p+'</b> <span style="font-size:11px;font-weight:700;color:var('+(v.active?'--ok':'--mut')+')">● '+(v.active?'ACTIVE':'NOT ACTIVE')+'</span><br><span class="sm">Coding: '+esc(v.coding||'None')+'</span></span><button type="button" class="btn" data-va="toggle" data-p="'+p+'">'+(v.active?'Set Not Active':'Set Active')+'</button><button type="button" class="btn" data-va="edit" data-p="'+p+'">Edit</button><button type="button" class="btn" data-va="del" data-p="'+p+'">Delete</button></div>'}).join('')||'<p class="sm">No vehicles yet.</p>';
