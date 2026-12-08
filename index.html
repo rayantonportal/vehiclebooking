@@ -246,6 +246,15 @@ if(t!=='default')d.setAttribute('data-m',m);
 #formcard input,#formcard select,#formcard textarea{border-radius:12px;padding-top:12px;padding-bottom:12px;font-weight:400}
 #formcard input:focus,#formcard select:focus,#formcard textarea:focus{outline:0;border-color:var(--br);box-shadow:0 0 0 3px color-mix(in srgb,var(--br) 18%,transparent)}
 #sub{padding:14px;border-radius:14px;font-size:15.5px;letter-spacing:.03em}
+html.hide-lpv .lbox [data-vsub],html.hide-lpg #lseas,html.hide-hdv #bar .bs,html.hide-ban #main .ribbon{display:none!important}
+/* login header */
+.lbox .lseas{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 0 14px;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--br)}
+.lbox .lseas:before,.lbox .lseas:after{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.lbox .lseas:after{transform:scaleX(-1)}
+.lbox .lseas:empty{display:none}
+.lbox .sub [data-vsub]{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:12px}
+.lbox .sub [data-vsub] b{padding:5px 14px;border-radius:99px;border:1px solid color-mix(in srgb,var(--gold) 50%,var(--bd));font-size:12px;font-weight:600;letter-spacing:.07em;color:var(--tx);white-space:nowrap}
+.lbox .sub br{display:none}
 /* calendar header */
 #calcard .top{display:flex;flex-direction:column;align-items:center;gap:14px;margin:0 0 14px}
 #calcard .top .nav{display:flex;align-items:center;justify-content:center;gap:14px}
@@ -272,7 +281,7 @@ if(t!=='default')d.setAttribute('data-m',m);
 </head>
 <body>
 <div class="w" id="main" style="display:none">
-  <header class="hd" id="bar"><div class="brand"><span class="logo"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14.5l1.4-4.3A2 2 0 0 1 7.3 8.8h9.4a2 2 0 0 1 1.9 1.4L20 14.5"/><path d="M3.5 14.5h17V18a1 1 0 0 1-1 1H19a1 1 0 0 1-1-1v-.5H6V18a1 1 0 0 1-1 1h-.5a1 1 0 0 1-1-1z"/><circle cx="7.6" cy="16.2" r=".6" fill="currentColor"/><circle cx="16.4" cy="16.2" r=".6" fill="currentColor"/></svg></span><div><div class="bt">Vehicle Booking</div><div class="bs">NCQ 6924 · PIU 807</div></div></div><div class="hr"><div class="tgg" role="group" aria-label="Theme"><button type="button" data-th="default" title="Default (blue)">🔵 <span class="tl">Default</span></button><button type="button" data-th="light" title="Light">☀️ <span class="tl">Light</span></button><button type="button" data-th="dark" title="Dark">🌙 <span class="tl">Dark</span></button></div><span class="pill" id="who"></span><button class="btn" id="snd" type="button" title="Notification sound" style="display:none">🔔</button><button class="btn" id="exit" type="button"></button></div></header>
+  <header class="hd" id="bar"><div class="brand"><span class="logo"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14.5l1.4-4.3A2 2 0 0 1 7.3 8.8h9.4a2 2 0 0 1 1.9 1.4L20 14.5"/><path d="M3.5 14.5h17V18a1 1 0 0 1-1 1H19a1 1 0 0 1-1-1v-.5H6V18a1 1 0 0 1-1 1h-.5a1 1 0 0 1-1-1z"/><circle cx="7.6" cy="16.2" r=".6" fill="currentColor"/><circle cx="16.4" cy="16.2" r=".6" fill="currentColor"/></svg></span><div><div class="bt">Vehicle Booking</div><div class="bs"><span data-vsub>NCQ 6924 · PIU 807</span></div></div></div><div class="hr"><div class="tgg" role="group" aria-label="Theme"><button type="button" data-th="default" title="Default (blue)">🔵 <span class="tl">Default</span></button><button type="button" data-th="light" title="Light">☀️ <span class="tl">Light</span></button><button type="button" data-th="dark" title="Dark">🌙 <span class="tl">Dark</span></button></div><span class="pill" id="who"></span><button class="btn" id="snd" type="button" title="Notification sound" style="display:none">🔔</button><button class="btn" id="exit" type="button"></button></div></header>
   <p class="sub">Request a vehicle, check the calendar, and wait for the admin’s approval.</p>
   <div class="ribbon" id="rib"></div>
   <p class="sm" id="sync">Connecting…</p>
@@ -300,6 +309,11 @@ if(t!=='default')d.setAttribute('data-m',m);
       <p class="sm" style="margin:4px 0 8px">Choose a JSON backup file. Missing bookings will be added and bookings with the same ID will be updated. Nothing is deleted.</p>
       <input type="file" id="rf" accept=".json,application/json">
       <div id="rmsg" class="sm" style="margin-top:8px;white-space:pre-line"></div>
+    </div>
+    <div id="setp" style="display:none;margin-top:12px">
+      <p class="sm" style="margin:0 0 8px">Checked = shown to everyone. Unchecked = hidden.</p>
+      <label style="display:flex;flex-direction:row;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--bd);color:var(--tx);font-size:14px;cursor:pointer"><input type="checkbox" data-set="lpv" checked style="width:20px;height:20px;flex:none;margin:0;accent-color:var(--br)">Login page: vehicle names</label><label style="display:flex;flex-direction:row;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--bd);color:var(--tx);font-size:14px;cursor:pointer"><input type="checkbox" data-set="lpg" checked style="width:20px;height:20px;flex:none;margin:0;accent-color:var(--br)">Login page: holiday greeting</label><label style="display:flex;flex-direction:row;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--bd);color:var(--tx);font-size:14px;cursor:pointer"><input type="checkbox" data-set="hdv" checked style="width:20px;height:20px;flex:none;margin:0;accent-color:var(--br)">Top of app: vehicle names</label><label style="display:flex;flex-direction:row;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--bd);color:var(--tx);font-size:14px;cursor:pointer"><input type="checkbox" data-set="ban" checked style="width:20px;height:20px;flex:none;margin:0;accent-color:var(--br)">Inside app: holiday banner</label>
+      <div id="serr" style="color:var(--no)"></div>
     </div>
     <div id="vh" style="display:none;margin-top:12px">
       <form id="vform"><input type="hidden" id="vid">
@@ -362,7 +376,7 @@ if(t!=='default')d.setAttribute('data-m',m);
   </div><aside class="lside">
   <div class="card" id="lc" style="display:none">
     <h2 style="margin:0 0 12px">Admin <span class="sm" id="role" style="font-family:DM Sans,system-ui,sans-serif;font-weight:400"></span></h2>
-    <div class="anav"><button class="btn tabb" data-tab="cal" type="button"><span>📅 Calendar</span></button><button class="btn tabb on" data-tab="req" type="button"><span>📥 Requests</span> <span id="pc"></span></button><button class="btn tabb" data-tab="his" type="button"><span>🕘 History</span></button><button class="btn tabb" data-tab="rp" type="button"><span>🔧 Under Repair</span> <span id="rpc"></span></button><button class="btn tabb" data-tab="bk" type="button"><span>💾 Export / Backup</span></button><button class="btn tabb" data-tab="vh" type="button"><span>🚗 Vehicles</span></button></div>
+    <div class="anav"><button class="btn tabb" data-tab="cal" type="button"><span>📅 Calendar</span></button><button class="btn tabb on" data-tab="req" type="button"><span>📥 Requests</span> <span id="pc"></span></button><button class="btn tabb" data-tab="his" type="button"><span>🕘 History</span></button><button class="btn tabb" data-tab="rp" type="button"><span>🔧 Under Repair</span> <span id="rpc"></span></button><button class="btn tabb" data-tab="bk" type="button"><span>💾 Export / Backup</span></button><button class="btn tabb" data-tab="vh" type="button"><span>🚗 Vehicles</span></button><button class="btn tabb" data-tab="set" type="button"><span>⚙️ Settings</span></button></div>
   </div>
   </aside></div>
 </div>
@@ -372,7 +386,7 @@ if(t!=='default')d.setAttribute('data-m',m);
   <h1>Vehicle Booking</h1>
   <div class="gold"></div>
   <div class="lseas" id="lseas"></div>
-  <p class="sub">NCQ 6924 · PIU 807<br>Choose how to sign in.</p>
+  <p class="sub"><span data-vsub>NCQ 6924 · PIU 807</span><br>Choose how to sign in.</p>
   <div class="seg"><button type="button" class="btn on" data-lt="guest">Guest</button><button type="button" class="btn" data-lt="admin">Admin</button></div>
   <div id="pg">
     <p class="sm" style="margin:0 0 14px;text-align:center">For people requesting a vehicle. You can view the calendar and submit a request. No password needed.</p>
@@ -431,6 +445,9 @@ function fillSel(id,list,first){var el=$(id);if(!el)return;var old=el.value;
 function drawVehicles(){
   var act=activeVeh(),names=act.map(function(v){return v.plate}),all=allPlates(),sig=JSON.stringify([VEH,all]);
   if(sig===vehSig)return;vehSig=sig;
+  var sub=names.join(' · ');
+  Array.prototype.forEach.call(document.querySelectorAll('[data-vsub]'),function(el){if(el.closest('.lbox'))el.innerHTML=names.map(function(n){return '<b>'+esc(n)+'</b>'}).join('');else el.textContent=sub});
+  document.title='Vehicle Booking'+(names.length?' – '+names.join(' & '):'');
   fillSel('veh',names,'<option value="">— Select vehicle —</option>');fillSel('rveh',names);fillSel('eveh',all);fillSel('xv',all,'<option value="all">All vehicles</option>');
   var leg=document.querySelector('.leg');
   if(leg){Array.prototype.slice.call(leg.children,0).forEach(function(c){if(c.getAttribute('data-v')!==null||/NCQ 6924|PIU 807/.test(c.textContent))leg.removeChild(c)});
@@ -507,9 +524,9 @@ function drawList(){
   var pend=reqs.filter(function(r){return r.status==='pending'});
   $('pc').textContent=pend.length?'('+pend.length+')':'';
   Array.prototype.forEach.call(document.querySelectorAll('.tabb'),function(b){b.classList.toggle('on',b.dataset.tab===tab)});
-  $('hc').style.display=tab==='his'?'':'none';$('bk').style.display=tab==='bk'?'':'none';$('list').style.display=(tab==='bk'||tab==='rp'||tab==='vh')?'none':'';$('vh').style.display=tab==='vh'?'':'none';$('rp').style.display=tab==='rp'?'':'none';
+  $('hc').style.display=tab==='his'?'':'none';$('bk').style.display=tab==='bk'?'':'none';$('list').style.display=(tab==='bk'||tab==='rp'||tab==='vh'||tab==='set')?'none':'';$('setp').style.display=tab==='set'?'':'none';$('vh').style.display=tab==='vh'?'':'none';$('rp').style.display=tab==='rp'?'':'none';
   var tdy=iso(new Date()),ar=reps.filter(function(x){return x.d1<=tdy&&tdy<=x.d2}).length;$('rpc').textContent=ar?'('+ar+')':'';
-  $('act').textContent={req:'Pending Requests',his:'History',rp:'Under Repair',bk:'Export / Backup',vh:'Vehicles'}[tab]||'';
+  $('act').textContent={req:'Pending Requests',his:'History',rp:'Under Repair',bk:'Export / Backup',vh:'Vehicles',set:'Settings'}[tab]||'';
   if(tab==='cal')return;
   if(tab==='bk'){if(!$('xm').value)$('xm').value=cur.getFullYear()+'-'+String(cur.getMonth()+1).padStart(2,'0');return}
   if(tab==='rp'){drawRep();return}
@@ -822,6 +839,21 @@ function drawRep(){
   });
   el.innerHTML=h;
 }
+var SET={},setOk=false;
+function applySettings(){
+  ['lpv','lpg','hdv','ban'].forEach(function(k){
+    document.documentElement.classList.toggle('hide-'+k,SET[k]===false);
+    var c=document.querySelector('[data-set="'+k+'"]');if(c)c.checked=SET[k]!==false});
+}
+try{SET=JSON.parse(localStorage.getItem('vb_set')||'{}')||{}}catch(e){}
+applySettings();
+$('setp').onchange=function(e){
+  var c=e.target,k=c.dataset.set;if(!k||!db||!isAdmin)return;
+  $('serr').textContent='';
+  var next={};for(var i in SET)next[i]=SET[i];next[k]=c.checked;
+  if(!setOk){c.checked=!c.checked;$('serr').textContent='Settings are not set up yet. Run settings.sql in Supabase first.';return}
+  db.saveSettings(next).then(function(){showToast('Setting saved.')}).catch(function(){applySettings();$('serr').textContent='Could not save. Please log in as admin and try again.'});
+};
 function resetVeh(){$('vform').reset();$('vid').value='';$('vsave').textContent='Add vehicle';$('vclr').style.display='none';$('verr').textContent=''}
 $('vclr').onclick=resetVeh;
 var VSETUP='Vehicle list is not set up yet. Run vehicles.sql in Supabase first.';
@@ -939,7 +971,9 @@ function remoteDb(){
   var VTBL=RTBL.replace('vehicle_repairs','vehicles');
   function pullVeh(){return fetch(VTBL+'?select=*&order=created_at.asc',{headers:hd()}).then(function(r){return r.ok?r.json():fail(r)}).then(function(rows){VEH=rows.map(function(o){return {id:o.id,plate:o.plate,color:o.color||'#475569',coding:o.coding_day||'',active:o.active!==false}});vehOk=true}).catch(function(){})}
   function vsend(method,q,body){return fetch(VTBL+q,{method:method,headers:hd({Prefer:'return=representation'}),body:JSON.stringify(body)}).then(function(x){return x.ok?x.json():fail(x)}).then(function(a){if(!a.length)throw new Error('denied');done()})}
-  function pull(){pullVeh().then(pullRep).then(function(){return fetch(TBL+'?select='+(TOKEN?'*':'id,veh,by_name,d1,d2,t1,t2,dest,drv,pur,status,created_at')+'&order=created_at.desc',{headers:hd()}).then(function(r){return r.ok?r.json():fail(r)}).then(function(rows){
+  var STBL=RTBL.replace('vehicle_repairs','app_settings');
+  function pullSet(){return fetch(STBL+'?id=eq.1&select=data',{headers:hd()}).then(function(r){return r.ok?r.json():fail(r)}).then(function(a){if(!a.length)return;setOk=true;SET=a[0].data||{};try{localStorage.setItem('vb_set',JSON.stringify(SET))}catch(e){}applySettings()}).catch(function(){})}
+  function pull(){pullSet();pullVeh().then(pullRep).then(function(){return fetch(TBL+'?select='+(TOKEN?'*':'id,veh,by_name,d1,d2,t1,t2,dest,drv,pur,status,created_at')+'&order=created_at.desc',{headers:hd()}).then(function(r){return r.ok?r.json():fail(r)}).then(function(rows){
     var docs=rows.map(function(o){var x=fromRow(o);return {id:x.id,data:function(){return x}}});
     subs.forEach(function(f){f({docs:docs})});sync(true)}).catch(function(){sync(false)})})}
   function sync(ok){var e=$('sync');if(!e)return;if(ok){e.style.color='var(--ok)';e.textContent='● Online · Last sync: '+new Date().toLocaleTimeString('en-PH',{hour:'numeric',minute:'2-digit',second:'2-digit',timeZone:'Asia/Manila'})}else{e.style.color='var(--no)';e.textContent='● Offline — cannot reach the server. Retrying.'}}
@@ -972,6 +1006,7 @@ function remoteDb(){
         .then(function(x){return x.ok?(ok++):fail(x)}).catch(function(e){bad++;if(!first)first=(e&&e.message)||'error'}).then(next)}
     return next().then(function(res){pull();return res})}
   return {refresh:function(){pull();rtConnect()},restore:restore,
+    saveSettings:function(d){return fetch(STBL+'?id=eq.1',{method:'PATCH',headers:hd({Prefer:'return=representation'}),body:JSON.stringify({data:d})}).then(function(x){return x.ok?x.json():fail(x)}).then(function(a){if(!a.length)throw new Error('denied');SET=d;applySettings();done()})},
     delVehicle:function(id){return vsend('DELETE','?id=eq.'+encodeURIComponent(id))},
     saveVehicle:function(b,id){return vsend(id?'PATCH':'POST',id?'?id=eq.'+encodeURIComponent(id):'',b)},
     saveRepair:function(r,id){var b={veh:r.veh,d1:r.d1,d2:r.d2,reason:r.reason||null};return fetch(RTBL+(id?'?id=eq.'+encodeURIComponent(id):''),{method:id?'PATCH':'POST',headers:hd({Prefer:'return=representation'}),body:JSON.stringify(b)}).then(function(x){return x.ok?x.json():fail(x)}).then(function(a){if(!a.length)throw new Error('denied');done()})},
