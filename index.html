@@ -181,6 +181,33 @@ body.isadm #lc .tabb{width:auto}
 .card,.ribbon{animation:rise .5s both}
 @media(max-width:560px){.ribbon em{display:none}.ribbon{padding:12px 14px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* vehicle type + color picker */
+#vtp{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+#vtp button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 6px 8px;border:1px solid var(--bd);border-radius:14px;background:var(--bg);color:var(--mut);font:inherit;font-size:11.5px;font-weight:600;letter-spacing:.03em;cursor:pointer;transition:border-color .15s,box-shadow .15s,background .15s,transform .15s}
+#vtp button:hover{transform:translateY(-1px);border-color:color-mix(in srgb,var(--gold) 55%,var(--bd))}
+#vtp button svg{width:84px;height:35px;color:var(--vc,#475569);display:block}
+#vtp button.on{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 11%,var(--card));box-shadow:0 0 0 1px var(--gold) inset,0 8px 18px -12px var(--gold);color:var(--tx)}
+#vsw{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+#vsw2{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+#vsw button{width:28px;height:28px;border-radius:50%;border:2px solid var(--card);padding:0;cursor:pointer;box-shadow:0 0 0 1px var(--bd);transition:transform .15s,box-shadow .15s}
+#vsw2 button{width:28px;height:28px;border-radius:50%;border:2px solid var(--card);padding:0;cursor:pointer;box-shadow:0 0 0 1px var(--bd);transition:transform .15s,box-shadow .15s}
+#vsw button:hover{transform:scale(1.1)}
+#vsw2 button:hover{transform:scale(1.1)}
+#vsw button.on{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--gold)}
+#vsw2 button.on{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--gold)}
+#vsw input[type=color]{-webkit-appearance:none;appearance:none;width:30px;height:30px;padding:0;border:2px solid var(--card);border-radius:50%;cursor:pointer;flex:none;background:conic-gradient(#ef4444,#f59e0b,#22c55e,#06b6d4,#6366f1,#d946ef,#ef4444);box-shadow:0 0 0 1px var(--bd);overflow:hidden}
+#vsw2 input[type=color]{-webkit-appearance:none;appearance:none;width:30px;height:30px;padding:0;border:2px solid var(--card);border-radius:50%;cursor:pointer;flex:none;background:conic-gradient(#ef4444,#f59e0b,#22c55e,#06b6d4,#6366f1,#d946ef,#ef4444);box-shadow:0 0 0 1px var(--bd);overflow:hidden}
+#vsw input[type=color]::-webkit-color-swatch-wrapper{padding:0}
+#vsw2 input[type=color]::-webkit-color-swatch-wrapper{padding:0}
+#vsw input[type=color]::-webkit-color-swatch{border:0;border-radius:50%}
+#vsw2 input[type=color]::-webkit-color-swatch{border:0;border-radius:50%}
+#vsw input[type=color]::-moz-color-swatch{border:0;border-radius:50%}
+#vsw2 input[type=color]::-moz-color-swatch{border:0;border-radius:50%}
+.vtl{font-size:12.5px;font-weight:500;color:var(--mut);margin:0 0 6px;display:block}
+.vib{display:grid;place-items:center;flex:none;width:68px;height:44px;border-radius:11px;border:1px solid var(--bd)}
+.vib svg{width:58px;height:24px;display:block}
+.leg svg.vi{width:36px;height:15px;vertical-align:-3px;margin-right:4px}
 </style>
 <script>
 (function(){var d=document.documentElement,m;
@@ -277,6 +304,43 @@ html.hide-lpv .lbox [data-vsub],html.hide-lpg #lseas,html.hide-hdv #bar .bs,html
 #cal .ev .et,#cal .ev .ep,#cal .ev .em i{color:color-mix(in srgb,var(--tx) 78%,var(--card))}
 #cal .d.o{opacity:.65}
 #cal .ev.x{opacity:.8}
+
+/* booking status palette: booked = vehicle color, pending = amber, cancelled = grey, available = green, repair = red */
+#cal .ev{background-color:var(--card);background-image:linear-gradient(180deg,color-mix(in srgb,var(--c) 17%,var(--card)),color-mix(in srgb,var(--c) 6%,var(--card)));border-color:color-mix(in srgb,var(--c) 30%,transparent);border-top:3px solid var(--c);box-shadow:0 8px 16px -13px var(--c)}
+#cal .ev strong span{color:color-mix(in srgb,var(--c) 80%,var(--tx))}
+#cal .ev strong em{background:var(--c);color:#fff;font-weight:700}
+#cal .ev.pending{border-top-style:solid;box-shadow:inset 4px 0 0 var(--vc,var(--c)),0 8px 16px -13px var(--c);background-image:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 19%,var(--card)) 0 7px,color-mix(in srgb,var(--c) 7%,var(--card)) 7px 14px);padding-left:14px}
+#cal .ev.pending strong em{background:color-mix(in srgb,var(--c) 28%,var(--card));color:color-mix(in srgb,var(--c) 55%,var(--tx))}
+#cal .ev.x{--c:var(--mut);background-image:none;background-color:color-mix(in srgb,var(--mut) 10%,var(--card));box-shadow:none;border-top-width:1px;opacity:.75}
+#cal .ev.x strong em{background:color-mix(in srgb,var(--mut) 25%,var(--card));color:var(--mut)}
+#cal .ev.rp{background-image:repeating-linear-gradient(135deg,color-mix(in srgb,var(--no) 20%,var(--card)) 0 7px,color-mix(in srgb,var(--no) 7%,var(--card)) 7px 14px);box-shadow:0 8px 16px -13px var(--no)}
+#cal .av{padding:3px 10px;border-radius:99px;background:color-mix(in srgb,var(--ok) 11%,var(--card));border:1px solid color-mix(in srgb,var(--ok) 30%,transparent);color:var(--ok);font-weight:600;opacity:1;width:fit-content;max-width:100%}
+
+/* vehicle icon inside booking card */
+#cal .ev .evr{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:5px 0 6px;padding-bottom:6px;border-bottom:1px solid color-mix(in srgb,var(--c) 18%,transparent)}
+#cal .ev .evl{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
+#cal .ev .evl .et{margin:0;padding:0;border:0}
+#cal .ev .evb{font-style:normal;font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:99px;background:var(--c);color:#fff;display:inline-block}
+#cal .ev.pending .evb{background:color-mix(in srgb,var(--c) 28%,var(--card));color:color-mix(in srgb,var(--c) 55%,var(--tx))}
+#cal .ev.x .evb{background:color-mix(in srgb,var(--mut) 25%,var(--card));color:var(--mut)}
+#cal .ev .evi{flex:none;display:block;line-height:0}
+#cal .ev .evi svg{width:68px;height:28px;display:block;filter:drop-shadow(0 2px 2px rgba(15,23,42,.2))}
+#cal .ev.x .evi{opacity:.55;filter:grayscale(1)}
+@media(max-width:560px){#cal .ev .evi svg{width:82px;height:34px}}
+
+/* vehicle preview in request form */
+.vpv{display:none}
+.vpv.on{display:flex;align-items:center;gap:14px;margin-top:8px;padding:8px 16px;border-radius:14px;border:1px solid color-mix(in srgb,var(--pc) 38%,var(--bd));background:linear-gradient(100deg,color-mix(in srgb,var(--pc) 16%,var(--card)),color-mix(in srgb,var(--pc) 4%,var(--card)));box-shadow:0 10px 20px -16px var(--pc);animation:vpin .25s ease}
+.vpi{flex:none;line-height:0}
+.vpi svg{width:88px;height:37px;display:block;filter:drop-shadow(0 2px 3px rgba(15,23,42,.22))}
+.vpt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.vpt b{font-size:14px;font-weight:700;color:var(--tx);letter-spacing:.02em}
+.vpt small{font-size:10.5px;font-weight:600;color:var(--mut);letter-spacing:.09em;text-transform:uppercase}
+@keyframes vpin{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+
+/* finished repair stays on calendar as history */
+#cal .ev.rpd{--c:color-mix(in srgb,var(--no) 38%,var(--mut));opacity:.88;background-image:repeating-linear-gradient(135deg,color-mix(in srgb,var(--mut) 14%,var(--card)) 0 7px,color-mix(in srgb,var(--mut) 5%,var(--card)) 7px 14px);box-shadow:none}
+#cal .ev.rpd strong{color:color-mix(in srgb,var(--mut) 70%,var(--tx))}
 </style>
 </head>
 <body>
@@ -319,7 +383,9 @@ html.hide-lpv .lbox [data-vsub],html.hide-lpg #lseas,html.hide-hdv #bar .bs,html
       <form id="vform"><input type="hidden" id="vid">
         <label>Plate number<input id="vplate" required maxlength="15" placeholder="ABC 1234"></label>
         <label>Coding day<select id="vcode"><option value="">None</option><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option></select></label>
-        <label>Color on calendar<input id="vcolor" type="color" value="#0f766e" style="height:42px;padding:4px"></label>
+        <div class="f"><span class="vtl">Type of vehicle</span><input type="hidden" id="vtype" value="sedan"><div id="vtp" role="radiogroup" aria-label="Type of vehicle"></div></div>
+        <div class="f"><span class="vtl">Vehicle body color (icon only)</span><div id="vsw2"></div><input id="vbody" type="color" value="#ffffff" hidden></div>
+        <div class="f"><span class="vtl">Calendar color (bookings &amp; legend)</span><div id="vsw"></div><input id="vcolor" type="color" value="#0f766e" hidden></div>
         <div class="f" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn p" id="vsave" type="submit">Add vehicle</button><button class="btn" type="button" id="vclr" style="display:none">Cancel edit</button></div>
         <div class="f" id="verr" style="color:var(--no)"></div>
       </form>
@@ -345,7 +411,7 @@ html.hide-lpv .lbox [data-vsub],html.hide-lpg #lseas,html.hide-hdv #bar .bs,html
   <div class="card" id="calcard">
     <div class="top">
       <div class="nav"><button id="prev">◀</button> <b id="mt" style="margin:0 8px"></b> <button id="next">▶</button></div>
-      <div class="leg"><span><i class="dot" style="background:var(--a)"></i>NCQ 6924</span><span><i class="dot" style="background:var(--b)"></i>PIU 807</span><span><i class="dot" style="background:var(--no)"></i>Under repair</span><span><i class="dot" style="background:repeating-linear-gradient(45deg,var(--mut) 0 2px,transparent 2px 4px)"></i>Pending</span><span><i class="dot" style="background:var(--mut);opacity:.5"></i>Cancelled</span><span><i class="dot" style="background:var(--ok)"></i>Available</span></div>
+      <div class="leg"><span><i class="dot" style="background:var(--a)"></i>NCQ 6924</span><span><i class="dot" style="background:var(--b)"></i>PIU 807</span><span><i class="dot" style="background:var(--no)"></i>Under repair</span><span><i class="dot" style="background:repeating-linear-gradient(45deg,#d4961f 0 2px,transparent 2px 4px)"></i>Pending</span><span><i class="dot" style="background:var(--mut);opacity:.5"></i>Cancelled</span><span><i class="dot" style="background:var(--ok)"></i>Available</span></div>
     </div>
     <div class="note" id="rpn" style="display:none"></div>
     <div class="note"><span class="nt">Note: Coding Day</span><span class="chip"><i style="background:var(--a)"></i><b>NCQ 6924</b> – Tuesday</span><span class="chip"><i style="background:var(--b)"></i><b>PIU 807</b> – Thursday</span></div>
@@ -356,7 +422,7 @@ html.hide-lpv .lbox [data-vsub],html.hide-lpg #lseas,html.hide-hdv #bar .bs,html
   <div class="card" id="formcard">
     <h2 style="margin:0 0 12px">Request Form</h2>
     <form id="fm">
-      <label>Vehicle<select id="veh" required><option value="">— Select vehicle —</option><option>NCQ 6924</option><option>PIU 807</option></select></label>
+      <label>Vehicle<select id="veh" required><option value="">— Select vehicle —</option><option>NCQ 6924</option><option>PIU 807</option></select><span id="vprev" class="vpv"></span></label>
       <label>Requested by (full name)<input id="by" required placeholder="First name and last name"></label>
       <label>Email (we’ll notify you when it’s approved or cancelled)<input id="em" type="email" inputmode="email" autocomplete="email" required placeholder="name@example.com"></label>
       <label>Date from<input id="d1" type="date" required></label>
@@ -413,7 +479,7 @@ html.hide-lpv .lbox [data-vsub],html.hide-lpg #lseas,html.hide-hdv #bar .bs,html
 <dialog id="ed"><form id="eform">
 <b class="f">Edit booking (Admin)</b>
 <input type="hidden" id="eid">
-<label>Vehicle<select id="eveh"><option>NCQ 6924</option><option>PIU 807</option></select></label>
+<label>Vehicle<select id="eveh"><option>NCQ 6924</option><option>PIU 807</option></select><span id="evprev" class="vpv"></span></label>
 <label>Status<select id="est"><option value="pending">Pending</option><option value="approved">Approved</option><option value="rejected">Cancelled</option></select></label>
 <label class="f">Requested by (full name)<input id="eby" required></label>
 <label class="f">Email<input id="eem" type="email" placeholder="name@example.com"></label>
@@ -434,7 +500,38 @@ var db=null,isAdmin=false,reqs=[],reps=[],repOk=true,cur=new Date();cur.setDate(
 var $=function(i){return document.getElementById(i)};
 function esc(s){var d=document.createElement('div');d.textContent=s==null?'':s;return d.innerHTML}
 function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-var VEH=[{id:'',plate:'NCQ 6924',color:'#1d4ed8',coding:'Tuesday',active:true},{id:'',plate:'PIU 807',color:'#c2410c',coding:'Thursday',active:true}],vehOk=false,vehSig='';
+var VEH=[{id:'',plate:'NCQ 6924',color:'#1d4ed8',coding:'Tuesday',active:true,type:'sedan'},{id:'',plate:'PIU 807',color:'#c2410c',coding:'Thursday',active:true,type:'sedan'}],vehOk=false,vehSig='';
+var VT=[['sedan','Sedan'],['suv','SUV'],['pickup','Pickup'],['van','Van'],['l300','L300'],['truck','Truck'],['moto','Motorcycle']];
+var VPAL2=['#ffffff','#e5e7eb','#94a3b8','#111827','#1e3a5f','#1d4ed8','#8b1e3f','#c2410c','#2f6b3a','#b8913a'];
+var VPAL=['#1e3a5f','#1d4ed8','#0f766e','#2f6b3a','#8b1e3f','#c2410c','#b8913a','#334155','#94a3b8','#111827'];
+var VX='stroke:color-mix(in srgb,var(--c) 52%,#0b1220);stroke-width:.9;stroke-linejoin:round';
+function vB(d){return '<path d="'+d+'" style="fill:var(--c);'+VX+'"/>'}
+function vG(d){return '<path d="'+d+'" style="fill:#2a3d54;stroke:color-mix(in srgb,var(--c) 40%,#0b1220);stroke-width:.6;stroke-linejoin:round"/><path d="'+d+'" style="fill:#fff;opacity:.08"/>'}
+function vL(d,o,w){return '<path d="'+d+'" style="fill:none;stroke:#fff;stroke-opacity:'+(o||.5)+';stroke-width:'+(w||.8)+';stroke-linecap:round"/>'}
+function vD(d,o){return '<path d="'+d+'" style="fill:#000;opacity:'+(o||.14)+'"/>'}
+function vN(d){return '<path d="'+d+'" style="fill:none;stroke:color-mix(in srgb,var(--c) 52%,#0b1220);stroke-width:.7;stroke-linecap:round"/>'}
+function vF(d,c){return '<path d="'+d+'" style="fill:'+c+'"/>'}
+function vW(x,y,r){return '<circle cx="'+x+'" cy="'+y+'" r="'+(r+1.6)+'" style="fill:#0c0e12"/><circle cx="'+x+'" cy="'+y+'" r="'+r+'" style="fill:#16181d"/><circle cx="'+x+'" cy="'+y+'" r="'+(r*0.62)+'" style="fill:#d9dde3;stroke:#8e97a4;stroke-width:.5"/><circle cx="'+x+'" cy="'+y+'" r="'+(r*0.22)+'" style="fill:#5b6472"/>'}
+var VSH={
+sedan:function(){return vB('M5 31V24.5Q5 22 8 21.300L21 19.200Q23 18.800 24.500 17.500L31 11Q32.500 9.500 35 9.500H55Q58 9.500 60 11.500L67.500 18.200L83 20.200Q91 21.500 91.500 25.500V31Z')+vD('M5 27.500H91.500V31H5Z')+vG('M33.500 12H43.500V18H28Z')+vG('M46.500 12H56Q57.500 12 58.500 13L64.500 18H46.500Z')+vN('M45 18V28M38 22.500H42M51 22.500H55')+vL('M31.500 11.200Q33 10 35 10H55Q57.500 10 59.500 12')+vF('M88.500 22.500L91 24V26H88Z','#fff3b0')+vF('M5 23.500H7.500V26H5Z','#e0342f')+vW(22,30,5.600)+vW(74,30,5.600)},
+suv:function(){return vB('M5 31V22Q5 19.500 8 19L18 17.500L22 11.500Q23 9 26 9H63Q65.500 9 67 11L72 18L84 20Q91.500 21.500 91.500 25.500V31Z')+vD('M5 27.500H91.500V31H5Z')+vL('M26 7.600H62',.55,1.200)+vG('M25.500 11.500H37V17.500H21.500Z')+vG('M39.500 11.500H50V17.500H39.500Z')+vG('M52.500 11.500H62Q63.500 11.500 64.500 12.800L68.500 17.500H52.500Z')+vN('M38.200 17.500V28M51.200 17.500V28M31 22H35M44 22H48')+vF('M88.500 22L91 23.500V25.500H88Z','#fff3b0')+vF('M5 22.500H7.500V25.500H5Z','#e0342f')+vW(22,30,5.800)+vW(74,30,5.800)},
+pickup:function(){return vB('M5 31V19.500Q5 18.500 6 18.500H38L43 11.500Q44.500 9.500 47 9.500H60Q63 9.500 65 12L71 18.500L84 20.500Q91.500 22 91.500 26V31Z')+vD('M7 19.500H37V23H7Z',.28)+vL('M6 18.800H37.500',.6,.9)+vD('M5 27.500H91.500V31H5Z')+vG('M45.200 12H54V18H41.200Z')+vG('M56 12H60.500Q62 12 63 13.200L67 18H56Z')+vN('M38 18.800V28.500M55 18V28M49 22.500H52')+vF('M88.500 22.500L91 24V26H88Z','#fff3b0')+vF('M5 21.500H7V24.500H5Z','#e0342f')+vW(22,30,5.800)+vW(74,30,5.800)},
+van:function(){return vB('M5 31V12Q5 8.500 8.500 8.500H58Q61 8.500 63 10.500L72 19L85 21Q91.500 22.500 91.500 26V31Z')+vD('M5 27.500H91.500V31H5Z')+vG('M10 12H30V17.500H10Z')+vG('M58.500 11.500H60.500Q61.500 11.500 62.500 12.500L69 19H58.500Z')+vN('M34 11V28.500M34 11H52V28.500M52 11V28.500M46 20H49')+vL('M8.500 9.300H57',.5)+vF('M88.500 23L91 24.500V26.500H88Z','#fff3b0')+vF('M5 21.500H7V25H5Z','#e0342f')+vW(22,30,5.800)+vW(74,30,5.800)},
+l300:function(){return vB('M8 28.500V6Q8 3.500 10.500 3.500H49.500Q51.500 3.500 51.500 5.500V28.500Z')+vN('M8 19H51.500M8 22H51.500')+vG('M12 7.500H28.500Q29.500 7.500 29.500 8.500V15.500Q29.500 16.500 28.500 16.500H12Q11 16.500 11 15.500V8.500Q11 7.500 12 7.500Z')+vG('M33 7.500H47.500Q48.500 7.500 48.500 8.500V15.500Q48.500 16.500 47.500 16.500H33Q32 16.500 32 15.500V8.500Q32 7.500 33 7.500Z')+vL('M10.500 4.400H49',.5,1)+vB('M51.500 28.500V8.500Q51.500 6 54 6H65.500Q67 6 68 7.300L74.500 16L81.500 17.800Q85 18.800 85 22.500V28.500Z')+vG('M54 8.500H64.500V16.500H54Z')+vG('M66 8Q67 8 67.800 8.900L73 16.500H66Z')+vN('M51.500 8V28M56 21H59.500')+vF('M81 18.800H85V22H81Z','#fff3b0')+vF('M84.200 19.200H85V21H84.200Z','#f59e0b')+vF('M81.500 23H85V25H81.500Z','#9aa3af')+vD('M8 26H85V28.500H8Z',.12)+vF('M10 28.500H79V30.500H10Z','#2b3038')+vB('M78.500 25.500H87.500V29.500H78.500Z')+vF('M4.500 26.500H9V29.500H4.500Z','#9aa3af')+vF('M8 22H9.500V25H8Z','#e0342f')+vW(35,30,6.300)+vW(70,30,6.300)},
+truck:function(){return vB('M5 31V8Q5 6 7 6H54Q56 6 56 8V31Z')+vD('M5 27.500H56V31H5Z')+vN('M17 8V27M29 8V27M41 8V27')+vL('M6.500 6.900H54',.5)+vB('M57.500 31V13.500Q57.500 11.500 59.500 11.500H72L80 20L87 22Q91.500 23 91.500 27V31Z')+vD('M57.500 28H91.500V31H57.500Z')+vG('M61 14.500H71L77.500 21H61Z')+vN('M72 21V28M62 24H65')+vF('M88.500 24L91 25V27H88Z','#fff3b0')+vF('M5 24H7V28H5Z','#e0342f')+vW(16,30,5.200)+vW(30,30,5.200)+vW(75,30,5.200)},
+moto:function(){return '<circle cx="22" cy="28" r="8.500" style="fill:none;stroke:#16181d;stroke-width:3.200"/><circle cx="22" cy="28" r="6.200" style="fill:none;stroke:#cfd4db;stroke-width:.7"/><circle cx="74" cy="28" r="8.500" style="fill:none;stroke:#16181d;stroke-width:3.200"/><circle cx="74" cy="28" r="6.200" style="fill:none;stroke:#cfd4db;stroke-width:.7"/><path d="M22 28L41 24.500" style="fill:none;stroke:#2b3038;stroke-width:2;stroke-linecap:round"/><path d="M26 31H47" style="fill:none;stroke:#aeb6c2;stroke-width:2.200;stroke-linecap:round"/><path d="M40 21H55L53 30H41Z" style="fill:#3a3f48;stroke:#1b1e24;stroke-width:.6;stroke-linejoin:round"/><path d="M74 28L66 13" style="fill:none;stroke:#aeb6c2;stroke-width:2;stroke-linecap:round"/><path d="M62 11H70" style="fill:none;stroke:#2b3038;stroke-width:2;stroke-linecap:round"/>'+vB('M35 14Q44 9.500 55 14.500L53 21H37Z')+vL('M37 14.500Q44 11.500 53 14.800',.5)+'<path d="M21 17.500Q28 15.500 36 17L35.500 19.800H20Z" style="fill:#1b1e24"/><circle cx="68.500" cy="15" r="2.800" style="fill:#fff3b0;stroke:#8e97a4;stroke-width:.6"/><path d="M68 19Q76 18.500 82 23" style="fill:none;stroke:color-mix(in srgb,var(--c) 52%,#0b1220);stroke-width:1.300;stroke-linecap:round"/>'}
+};
+function vIcon(t,c,cls){var f=VSH[t]||VSH.sedan;
+  return '<svg class="'+(cls||'')+'" viewBox="0 0 96 40" aria-hidden="true" style="--c:'+(c||'var(--vc,#475569)')+'"><ellipse cx="48" cy="37.500" rx="42" ry="1.500" style="fill:#000;opacity:.13"/>'+f()+'</svg>'}
+function vTypeName(t){var r=VT.filter(function(x){return x[0]===t})[0];return r?r[1]:'Sedan'}
+var LT={};try{LT=JSON.parse(localStorage.getItem('vb_vtype')||'{}')||{}}catch(e){}
+var LB={};try{LB=JSON.parse(localStorage.getItem('vb_vbody')||'{}')||{}}catch(e){}
+function vbOf(p){var v=vehInfo(p),h=/^#[0-9a-f]{6}$/i;return v&&h.test(v.body||'')?v.body:(h.test(LB[p]||'')?LB[p]:vehColor(p))}
+var CALPAL=['#1d4ed8','#c2410c','#0f766e','#8b1e3f','#6d3a99','#b8913a','#2f6b3a','#334155'];
+function calColor(p){var c=vehColor(p),m=/^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(c);
+  if(m&&(parseInt(m[1],16)*.299+parseInt(m[2],16)*.587+parseInt(m[3],16)*.114)/255>.72){var i=VEH.map(function(v){return v.plate}).indexOf(p);return CALPAL[(i<0?0:i)%CALPAL.length]}
+  return c}
+function vtOf(p){var v=vehInfo(p);return (v&&VSH[v.type]?v.type:(VSH[LT[p]]?LT[p]:'sedan'))}
 function activeVeh(){return VEH.filter(function(v){return v.active})}
 function vehInfo(p){return VEH.filter(function(v){return v.plate===p})[0]}
 function vehColor(p){var v=vehInfo(p);return v&&/^#[0-9a-f]{6}$/i.test(v.color)?v.color:'#475569'}
@@ -448,22 +545,26 @@ function drawVehicles(){
   var sub=names.join(' · ');
   Array.prototype.forEach.call(document.querySelectorAll('[data-vsub]'),function(el){if(el.closest('.lbox'))el.innerHTML=names.map(function(n){return '<b>'+esc(n)+'</b>'}).join('');else el.textContent=sub});
   document.title='Vehicle Booking'+(names.length?' – '+names.join(' & '):'');
-  fillSel('veh',names,'<option value="">— Select vehicle —</option>');fillSel('rveh',names);fillSel('eveh',all);fillSel('xv',all,'<option value="all">All vehicles</option>');
+  fillSel('veh',names,'<option value="">— Select vehicle —</option>');fillSel('rveh',names);fillSel('eveh',all);fillSel('xv',all,'<option value="all">All vehicles</option>');vPrev('veh','vprev');vPrev('eveh','evprev');
   var leg=document.querySelector('.leg');
   if(leg){Array.prototype.slice.call(leg.children,0).forEach(function(c){if(c.getAttribute('data-v')!==null||/NCQ 6924|PIU 807/.test(c.textContent))leg.removeChild(c)});
-    leg.insertAdjacentHTML('afterbegin',act.map(function(v){return '<span data-v><i class="dot" style="background:'+vehColor(v.plate)+'"></i>'+esc(v.plate)+'</span>'}).join(''))}
+    leg.insertAdjacentHTML('afterbegin',act.map(function(v){return '<span data-v><i class="dot" style="background:'+calColor(v.plate)+'"></i>'+vIcon(vtOf(v.plate),vbOf(v.plate),'vi')+esc(v.plate)+'</span>'}).join(''))}
   var note=document.querySelector('#calcard .note:not(#rpn)');
   if(note){var cd=act.filter(function(v){return v.coding});note.style.display=cd.length?'':'none';
-    note.innerHTML='<span class="nt">Note: Coding Day</span>'+cd.map(function(v){return '<span class="chip"><i style="background:'+vehColor(v.plate)+'"></i><b>'+esc(v.plate)+'</b> – '+esc(v.coding)+'</span>'}).join('')}
-  $('vlist').innerHTML=VEH.map(function(v){var p=esc(v.plate);return '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--bd)"><i style="width:14px;height:14px;border-radius:4px;background:'+vehColor(v.plate)+'"></i><span style="flex:1 1 150px"><b>'+p+'</b> <span style="font-size:11px;font-weight:700;color:var('+(v.active?'--ok':'--mut')+')">● '+(v.active?'ACTIVE':'NOT ACTIVE')+'</span><br><span class="sm">Coding: '+esc(v.coding||'None')+'</span></span><button type="button" class="btn" data-va="toggle" data-p="'+p+'">'+(v.active?'Set Not Active':'Set Active')+'</button><button type="button" class="btn" data-va="edit" data-p="'+p+'">Edit</button><button type="button" class="btn" data-va="del" data-p="'+p+'">Delete</button></div>'}).join('')||'<p class="sm">No vehicles yet.</p>';
+    note.innerHTML='<span class="nt">Note: Coding Day</span>'+cd.map(function(v){return '<span class="chip"><i style="background:'+calColor(v.plate)+'"></i><b>'+esc(v.plate)+'</b> – '+esc(v.coding)+'</span>'}).join('')}
+  $('vlist').innerHTML=VEH.map(function(v){var p=esc(v.plate);return '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--bd)"><span class="vib" style="background:color-mix(in srgb,'+calColor(v.plate)+' 16%,var(--card));border-color:color-mix(in srgb,'+calColor(v.plate)+' 50%,var(--bd))">'+vIcon(vtOf(v.plate),vbOf(v.plate))+'</span><span style="flex:1 1 150px"><b>'+p+'</b> <span style="font-size:11px;font-weight:700;color:var('+(v.active?'--ok':'--mut')+')">● '+(v.active?'ACTIVE':'NOT ACTIVE')+'</span><br><span class="sm"><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:'+calColor(v.plate)+';margin-right:5px"></i>'+esc(vTypeName(vtOf(v.plate)))+' · Coding: '+esc(v.coding||'None')+'</span></span><button type="button" class="btn" data-va="toggle" data-p="'+p+'">'+(v.active?'Set Not Active':'Set Active')+'</button><button type="button" class="btn" data-va="edit" data-p="'+p+'">Edit</button><button type="button" class="btn" data-va="del" data-p="'+p+'">Delete</button></div>'}).join('')||'<p class="sm">No vehicles yet.</p>';
 }
 var MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
 
+function vPrev(sel,box){var a=$(sel),b=$(box);if(!a||!b)return;var p=a.value;
+  if(!p||!vehInfo(p)){b.className='vpv';b.innerHTML='';return}
+  b.className='vpv on';b.style.setProperty('--pc',calColor(p));
+  b.innerHTML='<span class="vpi">'+vIcon(vtOf(p),vbOf(p))+'</span><span class="vpt"><b>'+esc(p)+'</b><small>'+esc(vTypeName(vtOf(p)))+'</small></span>'}
 function evHtml(r,v,label,extra){
   var time=r.t1?fmt12(r.t1)+(r.t2?' – '+fmt12(r.t2):''):'Whole day';
-  return '<div class="'+extra+'"'+(label==='Cancelled'?'':' style="--c:'+vehColor(v)+'"')+' data-id="'+esc(r.id)+'" title="'+esc(v+' · '+label+'\nDestination: '+r.dest+'\nDriver: '+r.drv+'\nPurpose: '+(r.pur||'—')+'\nRequested by: '+r.by+'\nTime: '+time)+'">'+
-    '<strong><span>'+esc(v)+'</span><em>'+label+'</em></strong>'+
-    '<span class="et">'+esc(time)+'</span>'+
+  return '<div class="'+extra+'"'+(label==='Cancelled'?'':(label==='Pending'?' style="--c:#d4961f;--vc:'+calColor(v)+'"':' style="--c:'+calColor(v)+'"'))+' data-id="'+esc(r.id)+'" title="'+esc(v+' · '+label+'\nDestination: '+r.dest+'\nDriver: '+r.drv+'\nPurpose: '+(r.pur||'—')+'\nRequested by: '+r.by+'\nTime: '+time)+'">'+
+    '<strong><span>'+esc(v)+'</span></strong>'+
+    '<div class="evr"><div class="evl"><em class="evb">'+label+'</em><span class="et">'+esc(time)+'</span></div><span class="evi">'+vIcon(vtOf(v),vbOf(v))+'</span></div>'+
     '<span class="ed">'+esc(r.dest)+'</span>'+
     (r.pur?'<span class="ep">'+esc(r.pur)+'</span>':'')+
     '<span class="em"><i>Driver</i>'+esc(r.drv)+'</span>'+
@@ -474,7 +575,8 @@ var FAR='2099-12-31';
 function farEnd(x){return x.d2===FAR}
 function fmtR(x){return '• '+x.d1+(farEnd(x)?' → until further notice':(x.d2!==x.d1?' → '+x.d2:''))+(x.reason?' ('+x.reason+')':'')}
 function repHit(v,a,b){return reps.filter(function(x){return x.veh===v&&x.d1<=b&&a<=x.d2})}
-function evRep(r,v,extra){return '<div class="'+extra+'" data-rid="'+esc(r.id)+'" title="'+esc(v+' · Under repair'+(r.reason?' · '+r.reason:''))+'"><strong>🔧 '+esc(v)+' · Under repair</strong>'+(r.reason?'<span>'+esc(r.reason)+'</span>':'')+(farEnd(r)?'<span>Until further notice</span>':'')+'</div>'}
+function evRep(r,v,extra){var dn=r.d2<iso(new Date()),lb=dn?'Repaired':'Under repair';
+  return '<div class="'+extra+(dn?' rpd':'')+'" data-rid="'+esc(r.id)+'" title="'+esc(v+' · '+lb+(r.reason?' · '+r.reason:''))+'"><strong>'+(dn?'✔':'🔧')+' '+esc(v)+' · '+lb+'</strong>'+(r.reason?'<span>'+esc(r.reason)+'</span>':'')+(farEnd(r)?'<span>Until further notice</span>':'')+'</div>'}
 function drawRepNote(){
   var t=iso(new Date()),a=reps.filter(function(x){return x.d2>=t}).sort(function(x,y){return x.d1<y.d1?-1:1}),el=$('rpn');
   if(!a.length){el.style.display='none';return}
@@ -791,7 +893,7 @@ function clashText(r,c){return '⚠️ '+r.veh+' already has a schedule on these
 function openEdit(id){
   if(!isAdmin)return;
   var r=reqs.filter(function(x){return x.id===id})[0];if(!r)return;
-  $('eid').value=r.id;$('eveh').value=r.veh;$('est').value=r.status;$('eby').value=r.by;$('eem').value=r.email||'';
+  $('eid').value=r.id;$('eveh').value=r.veh;vPrev('eveh','evprev');$('est').value=r.status;$('eby').value=r.by;$('eem').value=r.email||'';
   $('ed1').value=r.d1;$('ed2').value=r.d2;$('esch').value=r.t1?'time':'day';applySch('esch','elt1','elt2','et1','et2');$('et1').value=r.t1||'';$('et2').value=r.t2||'';
   $('edest').value=r.dest;$('edrv').value=r.drv;$('epur').value=r.pur;
   $('eerr').textContent='';$('ed').showModal();
@@ -835,7 +937,7 @@ function drawRep(){
   var h='';
   s.forEach(function(r){
     var st=r.d2<t?['past','Done']:(r.d1<=t?['repair','Under repair']:['pending','Scheduled']);
-    h+='<div class="row"><div style="color:var(--tx)"><b>'+esc(r.veh)+'</b> <span class="tag '+st[0]+'">'+st[1]+'</span><br>'+esc(r.d1)+(farEnd(r)?' → until further notice':(r.d2!==r.d1?' → '+esc(r.d2):''))+'<br><span class="sm">Reason: '+esc(r.reason||'—')+'</span></div><div><button class="btn" data-ra="edit" data-id="'+esc(r.id)+'">Edit</button> <button class="btn ok" data-ra="del" data-id="'+esc(r.id)+'">Done / Remove</button></div></div>';
+    h+='<div class="row"><div style="color:var(--tx)"><b>'+esc(r.veh)+'</b> <span class="tag '+st[0]+'">'+st[1]+'</span><br>'+esc(r.d1)+(farEnd(r)?' → until further notice':(r.d2!==r.d1?' → '+esc(r.d2):''))+'<br><span class="sm">Reason: '+esc(r.reason||'—')+'</span></div><div><button class="btn" data-ra="edit" data-id="'+esc(r.id)+'">Edit</button> '+(r.d2<t?'<button class="btn no" data-ra="del" data-id="'+esc(r.id)+'">Delete record</button>':'<button class="btn ok" data-ra="done" data-id="'+esc(r.id)+'">Mark as done</button>')+'</div></div>';
   });
   el.innerHTML=h;
 }
@@ -854,7 +956,17 @@ $('setp').onchange=function(e){
   if(!setOk){c.checked=!c.checked;$('serr').textContent='Settings are not set up yet. Run settings.sql in Supabase first. ('+setWhy+')';return}
   db.saveSettings(next).then(function(){showToast('Setting saved.')}).catch(function(){applySettings();$('serr').textContent='Could not save. Please log in as admin and try again.'});
 };
-function resetVeh(){$('vform').reset();$('vid').value='';$('vsave').textContent='Add vehicle';$('vclr').style.display='none';$('verr').textContent=''}
+function vSync(){var c=$('vcolor').value,bc=$('vbody').value,t=$('vtype').value;$('vtp').style.setProperty('--vc',bc);Array.prototype.forEach.call($('vtp').children,function(b){var on=b.dataset.t===t;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});
+  [['vsw',c],['vsw2',bc]].forEach(function(x){var box=$(x[0]);Array.prototype.forEach.call(box.querySelectorAll('button'),function(b){b.classList.toggle('on',b.dataset.c.toLowerCase()===x[1].toLowerCase())});box.querySelector('input').value=x[1]})}
+function vInit(){$('vtp').innerHTML=VT.map(function(x){return '<button type="button" role="radio" data-t="'+x[0]+'">'+vIcon(x[0])+'<span>'+x[1]+'</span></button>'}).join('');
+  $('vtp').onclick=function(e){var b=e.target.closest('button');if(!b)return;$('vtype').value=b.dataset.t;vSync()};
+  function mk(id,pal,hid){var box=$(id);box.innerHTML=pal.map(function(c){return '<button type="button" data-c="'+c+'" title="'+c+'" aria-label="'+c+'" style="background:'+c+'"></button>'}).join('')+'<input type="color" title="Custom color" value="'+$(hid).value+'">';
+    box.onclick=function(e){var b=e.target.closest('button');if(!b)return;$(hid).value=b.dataset.c;vSync()};
+    box.querySelector('input').oninput=function(){$(hid).value=this.value;vSync()}}
+  mk('vsw',VPAL,'vcolor');mk('vsw2',VPAL2,'vbody');vSync()}
+vInit();
+$('veh').addEventListener('change',function(){vPrev('veh','vprev')});$('eveh').addEventListener('change',function(){vPrev('eveh','evprev')});$('fm').addEventListener('reset',function(){setTimeout(function(){vPrev('veh','vprev')},0)});
+function resetVeh(){$('vform').reset();$('vtype').value='sedan';$('vcolor').value='#0f766e';$('vbody').value='#ffffff';vSync();$('vid').value='';$('vsave').textContent='Add vehicle';$('vclr').style.display='none';$('verr').textContent=''}
 $('vclr').onclick=resetVeh;
 var VSETUP='Vehicle list is not set up yet. Run vehicles.sql in Supabase first.';
 $('vform').onsubmit=function(e){
@@ -863,16 +975,19 @@ $('vform').onsubmit=function(e){
   if(!vehOk){$('verr').textContent=VSETUP;return}
   var id=$('vid').value,p=$('vplate').value.trim().replace(/\s+/g,' ').toUpperCase();
   if(!/^[A-Z0-9][A-Z0-9 -]{1,14}$/.test(p)){$('verr').textContent='Use letters, numbers, spaces or dashes only.';return}
-  var same=vehInfo(p),body={plate:p,coding_day:$('vcode').value||null,color:$('vcolor').value};
+  var same=vehInfo(p),body={plate:p,coding_day:$('vcode').value||null,color:$('vcolor').value,vtype:$('vtype').value,vbody:$('vbody').value};
   if(!id)body.active=true;
   if(same&&same.id!==id){$('verr').textContent='That plate number is already in the list.';return}
-  db.saveVehicle(body,id).then(function(){resetVeh();showToast('Vehicle saved.')}).catch(function(){$('verr').textContent='Could not save. Please log in as admin and try again.'});
+  db.saveVehicle(body,id).then(function(){resetVeh();showToast('Vehicle saved.')}).catch(function(){
+    if(!body.vtype){$('verr').textContent='Could not save. Please log in as admin and try again.';return}
+    var b2={},k;for(k in body)if(k!=='vtype'&&k!=='vbody')b2[k]=body[k];
+    db.saveVehicle(b2,id).then(function(){LT[p]=body.vtype;LB[p]=body.vbody;try{localStorage.setItem('vb_vtype',JSON.stringify(LT));localStorage.setItem('vb_vbody',JSON.stringify(LB))}catch(e){}vehSig='';var vv=vehInfo(p);if(vv){vv.type=body.vtype;vv.body=body.vbody}resetVeh();drawVehicles();showToast('Vehicle saved. Type and body color are kept on this device only; run vehicles-type.sql in Supabase to sync it.')}).catch(function(){$('verr').textContent='Could not save. Please log in as admin and try again.'})})
 };
 $('vlist').onclick=function(e){
   var b=e.target.closest('button');if(!b||!db||!isAdmin)return;
   if(!vehOk){$('verr').textContent=VSETUP;return}
   var v=vehInfo(b.dataset.p);if(!v)return;
-  if(b.dataset.va==='edit'){$('vid').value=v.id;$('vplate').value=v.plate;$('vcode').value=v.coding;$('vcolor').value=vehColor(v.plate);$('vsave').textContent='Save changes';$('vclr').style.display='';$('vplate').focus();return}
+  if(b.dataset.va==='edit'){$('vid').value=v.id;$('vplate').value=v.plate;$('vcode').value=v.coding;$('vcolor').value=calColor(v.plate);$('vtype').value=vtOf(v.plate);$('vbody').value=vbOf(v.plate);vSync();$('vsave').textContent='Save changes';$('vclr').style.display='';$('vplate').focus();return}
   if(b.dataset.va==='toggle'){
     var t=iso(new Date()),n=reqs.filter(function(r){return r.veh===v.plate&&r.d2>t&&r.status!=='rejected'}).length;
     if(v.active&&!confirm('Set '+v.plate+' to Not Active?\n\n'+(n?'⚠️ It has '+n+' upcoming booking(s) that will also be hidden from the calendar. Cancel them first if the requesters need to be told.\n\n':'')+'It will be hidden from the calendar and booking form. Old schedules stay visible.'))return;
@@ -900,6 +1015,7 @@ $('rform').onsubmit=function(e){
   if(r.d2<r.d1){$('rerr').textContent='"Date to" cannot be earlier than "Date from".';return}
   var hit=reqs.filter(function(x){return x.veh===r.veh&&x.status!=='rejected'&&x.d1<=r.d2&&r.d1<=x.d2});
   if(hit.length&&!confirm(r.veh+' already has bookings on these dates:\n'+hit.map(fmtB).join('\n')+'\n\nThey will NOT be cancelled automatically. Continue?'))return;
+  if(!id&&reps.some(function(x){return x.veh===r.veh&&x.d1===r.d1&&x.d2===r.d2})){$('rerr').textContent='This repair is already on the list.';return}
   $('rsave').disabled=true;
   db.saveRepair(r,id).then(function(){resetRep();showToast('Repair saved.')})
   .catch(function(){$('rerr').textContent=repOk?'Could not save. Only admins can do this; your login may have expired.':'The vehicle_repairs table is not set up yet in Supabase.'})
@@ -909,8 +1025,17 @@ $('rlist').onclick=function(e){
   var b=e.target.closest('button');if(!b||!db||!isAdmin)return;
   var id=b.dataset.id,r=reps.filter(function(x){return x.id===id})[0];if(!r)return;
   if(b.dataset.ra==='edit'){editRep(id);return}
-  if(!confirm('Mark this repair as done and remove it?\n\n'+r.veh+'\n'+fmtR(r)+'\n\nThe vehicle becomes available for booking again.'))return;
-  db.delRepair(id).catch(function(){alert('Action failed. Only admins can do this.')});
+  var tdy=iso(new Date()),yd=new Date();yd.setDate(yd.getDate()-1);yd=iso(yd);
+  var dups=reps.filter(function(x){return x.veh===r.veh&&x.d1===r.d1&&x.d2===r.d2}),ids=dups.map(function(x){return x.id});
+  var ended=r.d2<tdy,notStarted=r.d1>yd;
+  if(ended||notStarted){
+    if(!confirm((ended?'Delete this finished repair record?\n\n':'This repair has not started yet. Remove it?\n\n')+r.veh+'\n'+fmtR(r)+(ended?'\n\nIt will disappear from the calendar history.':'')))return;
+    reps=reps.filter(function(x){return ids.indexOf(x.id)<0});draw();
+    Promise.all(ids.map(function(i){return db.delRepair(i)})).then(function(){showToast('Repair record removed.')}).catch(function(){alert('Action failed. Only admins can do this.')});
+    return}
+  if(!confirm('Mark this repair as done?\n\n'+r.veh+'\n'+fmtR(r)+'\n\nThe dates until '+yd+' stay on the calendar as "Repaired" history. The vehicle becomes available for booking again from today.'))return;
+  dups.forEach(function(x){x.d2=yd});draw();
+  Promise.all(dups.map(function(x){return db.saveRepair({veh:x.veh,d1:x.d1,d2:yd,reason:x.reason},x.id)})).then(function(){showToast('Marked as done. Kept on the calendar as history.')}).catch(function(){alert('Action failed. Only admins can do this.')});
 };
 var apr=null;
 function openApprove(r,c){apr=r;$('ainfo').textContent=r.by+' · '+r.d1+(r.d2!==r.d1?' → '+r.d2:'')+'\n\n'+clashText(r,c);$('at1').value=r.t1||'';$('at2').value=r.t2||'';$('aerr').textContent='';$('ad').showModal()}
@@ -967,13 +1092,13 @@ function fromRow(o){return {id:o.id,veh:o.veh,by:o.by_name,email:o.email||'',d1:
 function fail(r){return r.json().catch(function(){return {}}).then(function(j){var e=new Error(j.message||'fail');e.code=j.code;e.status=r.status;throw e})}
 function remoteDb(){
   var subs=[];
-  function pullRep(){return fetch(RTBL+'?select=*&order=d1.asc',{headers:hd()}).then(function(r){return r.ok?r.json():fail(r)}).then(function(rows){reps=rows.map(function(o){return {id:o.id,veh:o.veh,d1:o.d1,d2:o.d2,reason:o.reason||'',created:Date.parse(o.created_at)||0}});repOk=true}).catch(function(){reps=[];repOk=false})}
+  function pullRep(){return fetch(RTBL+'?select=*&order=d1.asc',{headers:hd(),cache:'no-store'}).then(function(r){return r.ok?r.json():fail(r)}).then(function(rows){reps=rows.map(function(o){return {id:o.id,veh:o.veh,d1:o.d1,d2:o.d2,reason:o.reason||'',created:Date.parse(o.created_at)||0}});repOk=true}).catch(function(){reps=[];repOk=false})}
   var VTBL=RTBL.replace('vehicle_repairs','vehicles');
-  function pullVeh(){return fetch(VTBL+'?select=*&order=created_at.asc',{headers:hd()}).then(function(r){return r.ok?r.json():fail(r)}).then(function(rows){VEH=rows.map(function(o){return {id:o.id,plate:o.plate,color:o.color||'#475569',coding:o.coding_day||'',active:o.active!==false}});vehOk=true}).catch(function(){})}
+  function pullVeh(){return fetch(VTBL+'?select=*&order=created_at.asc',{headers:hd(),cache:'no-store'}).then(function(r){return r.ok?r.json():fail(r)}).then(function(rows){VEH=rows.map(function(o){return {id:o.id,plate:o.plate,color:o.color||'#475569',coding:o.coding_day||'',active:o.active!==false,type:o.vtype||LT[o.plate]||'sedan',body:o.vbody||''}});vehOk=true}).catch(function(){})}
   function vsend(method,q,body){return fetch(VTBL+q,{method:method,headers:hd({Prefer:'return=representation'}),body:JSON.stringify(body)}).then(function(x){return x.ok?x.json():fail(x)}).then(function(a){if(!a.length)throw new Error('denied');done()})}
   var STBL=RTBL.replace('vehicle_repairs','vehicle_app_settings');
-  function pullSet(){return fetch(STBL+'?id=eq.1&select=data',{headers:hd()}).then(function(r){if(!r.ok)return r.text().then(function(t){setWhy='error '+r.status+': '+t.slice(0,160);throw new Error(setWhy)});return r.json()}).then(function(a){if(!a.length){setWhy='the vehicle_app_settings table has no row';return}setOk=true;$('serr').textContent='';SET=a[0].data||{};try{localStorage.setItem('vb_set',JSON.stringify(SET))}catch(e){}applySettings()}).catch(function(){})}
-  function pull(){pullSet();pullVeh().then(pullRep).then(function(){return fetch(TBL+'?select='+(TOKEN?'*':'id,veh,by_name,d1,d2,t1,t2,dest,drv,pur,status,created_at')+'&order=created_at.desc',{headers:hd()}).then(function(r){return r.ok?r.json():fail(r)}).then(function(rows){
+  function pullSet(){return fetch(STBL+'?id=eq.1&select=data',{headers:hd(),cache:'no-store'}).then(function(r){if(!r.ok)return r.text().then(function(t){setWhy='error '+r.status+': '+t.slice(0,160);throw new Error(setWhy)});return r.json()}).then(function(a){if(!a.length){setWhy='the vehicle_app_settings table has no row';return}setOk=true;$('serr').textContent='';SET=a[0].data||{};try{localStorage.setItem('vb_set',JSON.stringify(SET))}catch(e){}applySettings()}).catch(function(){})}
+  function pull(){pullSet();pullVeh().then(pullRep).then(function(){return fetch(TBL+'?select='+(TOKEN?'*':'id,veh,by_name,d1,d2,t1,t2,dest,drv,pur,status,created_at')+'&order=created_at.desc',{headers:hd(),cache:'no-store'}).then(function(r){return r.ok?r.json():fail(r)}).then(function(rows){
     var docs=rows.map(function(o){var x=fromRow(o);return {id:x.id,data:function(){return x}}});
     subs.forEach(function(f){f({docs:docs})});sync(true)}).catch(function(){sync(false)})})}
   function sync(ok){var e=$('sync');if(!e)return;if(ok){e.style.color='var(--ok)';e.textContent='● Online · Last sync: '+new Date().toLocaleTimeString('en-PH',{hour:'numeric',minute:'2-digit',second:'2-digit',timeZone:'Asia/Manila'})}else{e.style.color='var(--no)';e.textContent='● Offline — cannot reach the server. Retrying.'}}
@@ -1137,7 +1262,7 @@ db=remoteDb();
       if(!viewing){if(mode==='admin'){if(sndOn)chime();showToast('New chat message from '+(l.guest_name||'a guest'))}else{play('pop');showToast('The admin replied in chat')}}}
     chDraw();if(CK.open)markRead()}
   function cfetch(){if(!mode)return Promise.resolve();
-    var p=mode==='admin'?fetch(CT+'?select=*&order=created_at.desc&limit=400',{headers:hd()}).then(function(r){return r.ok?r.json():fail(r)}).then(function(a){return a.reverse()})
+    var p=mode==='admin'?fetch(CT+'?select=*&order=created_at.desc&limit=400',{headers:hd(),cache:'no-store'}).then(function(r){return r.ok?r.json():fail(r)}).then(function(a){return a.reverse()})
       :fetch(SB_URL+'/rest/v1/rpc/chat_fetch',{method:'POST',headers:hd(),body:JSON.stringify({p_guest:gid()})}).then(function(r){return r.ok?r.json():fail(r)}).then(function(a){var g=gid();return a.map(function(x){x.guest_id=g;return x})});
     return p.then(onMsgs).catch(function(){CK.ok=false;CK.sig='';chDraw()})}
   function threads(){var m={},a=[];
