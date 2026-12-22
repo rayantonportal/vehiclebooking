@@ -1484,5 +1484,98 @@ db=remoteDb();
   };
 })();
 </script>
+<script>
+(function(){
+  var W=1080,file=null,NAVY='#14213d',GOLD='#b8913a';
+  function F(s,w,serif){return (w||400)+' '+s+'px '+(serif?'Fraunces,Georgia,serif':'"DM Sans",system-ui,sans-serif')}
+  function day(k,o){var p=k.split('-');return new Date(+p[0],p[1]-1,+p[2]).toLocaleDateString('en-PH',o||{weekday:'long',month:'long',day:'numeric',year:'numeric'})}
+  function wrap(c,t,max){var out=[],line='';String(t||'—').split(/\s+/).forEach(function(w){
+    var n=line?line+' '+w:w;if(c.measureText(n).width<=max){line=n;return}
+    if(line)out.push(line);line='';Array.from(w).forEach(function(ch){if(c.measureText(line+ch).width>max){out.push(line);line=''}line+=ch})});
+    if(line)out.push(line);return out}
+  function box(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+  /* draws one booking; returns its height (paint=false only measures) */
+  function card(c,r,y,paint){
+    var x=40,w=1000,L=x+48,IW=w-96,col=calColor(r.veh),cy=y+96;
+    function text(t,font,color,lh,max){c.font=font;wrap(c,t,max||IW).forEach(function(l){if(paint){c.fillStyle=color;c.fillText(l,L,cy)}cy+=lh})}
+    function rule(){if(paint){c.fillStyle='#e8dfc8';c.fillRect(L,cy,IW,2)}}
+    if(paint){c.fillStyle=col;c.fillRect(x,y,w,14);var im=icons[r.veh];if(im){var ih=300*im.height/im.width;c.drawImage(im,x+w-340,y+46,300,ih)}}
+    text(r.veh,F(60,600,1),col,68,580);
+    text(r.t1?fmt12(r.t1)+(r.t2?' – '+fmt12(r.t2):''):'Whole day',F(42,500),'#4b5366',54,580);
+    if(r.d1!==r.d2)text(day(r.d1,{month:'short',day:'numeric'})+' to '+day(r.d2,{month:'short',day:'numeric',year:'numeric'}),F(36,500),'#4b5366',48,580);
+    cy=Math.max(cy,y+210);rule();cy+=64;
+    [['Destination',r.dest],['Purpose',r.pur],['Driver',r.drv],['Requested by',r.by]].forEach(function(f,i){
+      var big=i===0;text(f[0],F(32,600),'#8c6d22',big?70:58);
+      text(f[1],big?F(64,600,1):F(48,500),NAVY,big?74:60);
+      cy-=16;if(i<3){rule();cy+=64}});
+    return cy-y+16}
+  /* turns the on-screen vehicle icon into an image the canvas can draw */
+  function icon(p){
+    var d=document.createElement('div');d.style.cssText='position:fixed;left:-9999px;top:0;width:240px';
+    d.style.setProperty('--c',calColor(p));d.style.setProperty('--vc',vbOf(p));
+    d.innerHTML=vIcon(vtOf(p),vbOf(p));document.body.appendChild(d);
+    var svg=d.querySelector('svg');if(!svg){d.remove();return Promise.resolve(null)}
+    Array.prototype.forEach.call(svg.querySelectorAll('*'),function(el){var cs=getComputedStyle(el);
+      ['fill','stroke','stroke-width','stroke-linecap','stroke-linejoin','opacity','fill-opacity','stroke-opacity','stop-color','stop-opacity','display'].forEach(function(k){el.style.setProperty(k,cs.getPropertyValue(k))})});
+    var vb=svg.viewBox.baseVal,ratio=vb&&vb.width?vb.height/vb.width:.5;
+    svg.setAttribute('xmlns','http://www.w3.org/2000/svg');svg.setAttribute('width',480);svg.setAttribute('height',Math.round(480*ratio));
+    var src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(svg));d.remove();
+    return new Promise(function(done){var im=new Image();im.onload=function(){done(im)};im.onerror=function(){done(null)};im.src=src})}
+  var icons={};
+  function make(list,date){
+    var cv=document.createElement('canvas'),c=cv.getContext('2d'),H=350;
+    var hs=list.map(function(r){var h=card(c,r,0,false);H+=h+32;return h});
+    if(!list.length)H+=200;
+    cv.width=W;cv.height=H;
+    c.fillStyle='#f7f5ef';c.fillRect(0,0,W,H);
+    c.fillStyle=NAVY;c.fillRect(0,0,W,280);c.fillStyle=GOLD;c.fillRect(0,280,W,8);
+    c.fillStyle='#e6c878';c.font=F(36,500);c.fillText('Vehicle schedule',60,76);
+    c.fillStyle='#fff';c.font=F(96,600,1);c.fillText(day(date,{weekday:'long'}),60,174);
+    c.font=F(48);c.fillText(day(date,{month:'long',day:'numeric',year:'numeric'}),60,244);
+    var y=320;
+    list.forEach(function(r,i){c.fillStyle='#fff';box(c,40,y,1000,hs[i],6);c.fill();card(c,r,y,true);y+=hs[i]+32});
+    if(!list.length){c.fillStyle=NAVY;c.font=F(36,500);c.fillText('No booked vehicles on this day.',60,y+70)}
+    return cv}
+
+  var st=document.createElement('style');
+  st.textContent='.shb{margin-top:8px;width:100%;font:inherit;font-weight:600;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx);padding:4px;cursor:pointer}dialog#shd{width:min(440px,94vw);max-height:92vh;overflow:auto}#shd img{width:100%;border-radius:8px;margin:10px 0}#shd .btn{margin:4px 4px 0 0}';
+  document.head.appendChild(st);
+  var dg=document.createElement('dialog');dg.id='shd';
+  dg.innerHTML='<b>Share schedule</b><input type="date" id="shdt" aria-label="Date" style="margin-top:10px"><img id="shi" alt="Schedule preview"><div><button type="button" class="btn p" id="shs">📤 Forward</button><button type="button" class="btn" id="shc">Copy</button><button type="button" class="btn" id="shv">Download</button><button type="button" class="btn" id="shx">Close</button></div><div class="sm" id="shm" role="status"></div>';
+  document.body.appendChild(dg);
+  var blob=null,seq=0;
+  function render(date,one){
+    var n=++seq;file=blob=null;$('shm').textContent='Creating picture…';$('shi').removeAttribute('src');
+    var list=one?[one]:reqs.filter(function(r){return r.status==='approved'&&r.d1<=date&&date<=r.d2}).sort(function(a,b){return (a.t1||'').localeCompare(b.t1||'')});
+    var fonts=document.fonts?Promise.all([document.fonts.load(F(60,600,1)),document.fonts.load(F(48,500)),document.fonts.load(F(30,600))]).catch(function(){}):Promise.resolve();
+    fonts.then(function(){return Promise.all(list.map(function(r){return icon(r.veh).then(function(im){icons[r.veh]=im})}))}).then(function(){var cv=make(list,date);cv.toBlob(function(b){
+      if(n!==seq)return;blob=b;file=new File([b],'schedule-'+date+'.png',{type:'image/png'});
+      $('shi').src=cv.toDataURL();$('shm').textContent=''},'image/png')})}
+  function open(date,one){if(!isAdmin)return;$('shdt').value=date;dg.showModal();render(date,one)}
+  function save(){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file.name;document.body.appendChild(a);a.click();a.remove();$('shm').textContent='Downloaded. Attach it to your chat.'}
+  $('shdt').onchange=function(){if(this.value)render(this.value)};
+  $('shs').onclick=function(){if(!file)return;
+    if(navigator.canShare&&navigator.canShare({files:[file]}))navigator.share({files:[file]}).catch(function(e){if(e.name!=='AbortError')save()});else save()};
+  $('shc').onclick=function(){if(!blob)return;
+    try{navigator.clipboard.write([new ClipboardItem({'image/png':blob})]).then(function(){$('shm').textContent='Copied. Paste it in Messenger or Viber.'},function(){$('shm').textContent='Could not copy. Use Download instead.'})}catch(e){$('shm').textContent='Copy is not supported here. Use Download instead.'}};
+  $('shv').onclick=function(){if(blob)save()};
+  $('shx').onclick=function(){dg.close()};
+
+  var old=evHtml;
+  evHtml=function(r,v,label,extra){var h=old(r,v,label,extra);
+    return isAdmin&&label==='Booked'?h.replace(/<\/div>$/,'<button type="button" class="shb" data-share="'+esc(r.id)+'">📤 Share</button></div>'):h};
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('[data-share]');if(!b)return;
+    e.preventDefault();e.stopPropagation();
+    var r=reqs.filter(function(x){return String(x.id)===b.getAttribute('data-share')})[0];if(r)open(r.d1,r)},true);
+  var t=document.createElement('button');t.type='button';t.className='btn p';t.textContent='📤 Share tomorrow’s schedule';t.style.marginBottom='12px';
+  t.onclick=function(){var d=new Date();d.setDate(d.getDate()+1);open(iso(d))};
+  $('calcard').insertBefore(t,$('calcard').firstChild);
+  var oldCal=drawCal;
+  drawCal=function(){t.style.display=isAdmin?'':'none';if(!isAdmin&&dg.open)dg.close();oldCal()};
+  t.style.display=isAdmin?'':'none';
+  if(reqs.length)drawCal();
+})();
+</script>
 </body>
 </html>
